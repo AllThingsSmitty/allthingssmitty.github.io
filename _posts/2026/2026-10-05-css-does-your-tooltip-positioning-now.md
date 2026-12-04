@@ -87,7 +87,7 @@ The other thing you'll want almost immediately once you're building real compone
 `anchor-size()` reads a dimension straight off the anchor itself. No measuring the button in JavaScript and setting an inline width to match.
 
 <div class="embed">
-  <p class="codepen" data-height="450" data-pen-title="Dropdown Menus Using CSS anchor position + Popovers" data-default-tab="result" data-slug-hash="rayGzMK" data-user="AllThingsSmitty" data-token="87795aa535519ddbd03fd51a3aa2785c" style="height: 300px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid; margin: 1em 0; padding: 1em;"> <span>See the Pen <a href="https://codepen.io/AllThingsSmitty/pen/rayGzMK/87795aa535519ddbd03fd51a3aa2785c"> Dropdown Menus Using CSS anchor position + Popovers</a> by Matt Smith (<a href="https://codepen.io/AllThingsSmitty">@AllThingsSmitty</a>) on <a href="https://codepen.io">CodePen</a>.</span>
+  <p class="codepen" data-height="450" data-pen-title="Dropdown Menus Using CSS anchor position + Popovers" data-default-tab="result" data-slug-hash="rayGzMK" data-user="AllThingsSmitty" data-token="87795aa535519ddbd03fd51a3aa2785c" style="height: 450px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid; margin: 1em 0; padding: 1em;"> <span>See the Pen <a href="https://codepen.io/AllThingsSmitty/pen/rayGzMK/87795aa535519ddbd03fd51a3aa2785c"> Dropdown Menus Using CSS anchor position + Popovers</a> by Matt Smith (<a href="https://codepen.io/AllThingsSmitty">@AllThingsSmitty</a>) on <a href="https://codepen.io">CodePen</a>.</span>
   </p>
   <script async src="https://public.codepenassets.com/embed/index.js"></script>
 </div>
@@ -107,7 +107,7 @@ A plain sibling selector (`~`) only works when both elements share a parent. Min
 It's a nice trick, but just remember: anchor positioning solves where things *go*, not when they should *show up*. Those are two different problems, and for the second one you'll still probably need `:has()`, a popover, or a few lines of JavaScript.
 
 <div class="embed">
-  <p class="codepen" data-height="450" data-pen-title="Tethering a Note with anchor-name and position-anchor" data-default-tab="result" data-slug-hash="OPpPmRK" data-user="AllThingsSmitty" style="height: 300px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid; margin: 1em 0; padding: 1em;"> <span>See the Pen <a href="https://codepen.io/AllThingsSmitty/pen/OPpPmRK"> Tethering a Note with anchor-name and position-anchor</a> by Matt Smith (<a href="https://codepen.io/AllThingsSmitty">@AllThingsSmitty</a>) on <a href="https://codepen.io">CodePen</a>.</span>
+  <p class="codepen" data-height="450" data-pen-title="Tethering a Note with anchor-name and position-anchor" data-default-tab="result" data-slug-hash="OPpPmRK" data-user="AllThingsSmitty" style="height: 450px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid; margin: 1em 0; padding: 1em;"> <span>See the Pen <a href="https://codepen.io/AllThingsSmitty/pen/OPpPmRK"> Tethering a Note with anchor-name and position-anchor</a> by Matt Smith (<a href="https://codepen.io/AllThingsSmitty">@AllThingsSmitty</a>) on <a href="https://codepen.io">CodePen</a>.</span>
   </p>
   <script async src="https://public.codepenassets.com/embed/index.js"></script>
 </div>
