@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "CSS does your tooltip positioning now"
-description: "I used to write resize and scroll listeners to position tooltips. CSS anchor positioning, popovers, and anchor-size() handle it now."
+description: "Resize listeners, scroll listeners, flip math. CSS anchor positioning, popovers, and anchor-size() covers most of it now."
 image: img/posts/sunset-home-office-min.jpg
 tags: [CSS]
 comments: true

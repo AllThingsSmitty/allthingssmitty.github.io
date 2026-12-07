@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "I stopped destructuring everything"
-description: "I used destructuring every object in JavaScript. Here's why keeping objects intact often makes code easier to read, debug, and maintain."
+description: "Destructuring saves keystrokes when you write the code. Keeping the object intact save time when you come back to read it."
 image: img/posts/sunset-home-office-min.jpg
 tags: [JavaScript, React]
 comments: true
