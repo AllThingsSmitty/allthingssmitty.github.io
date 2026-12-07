@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Sometimes three boring statements beats one clever expression"
-description: "I used to pack as much JavaScript as I could into one expression. Lately I'd rather write three boring statements."
+description: "One expression with three ?? in it looks tidy until you have to debug it. Lately I'd rather write three boring statements."
 image: img/posts/sunset-home-office-min.jpg
 tags: [JavaScript]
 comments: true
