@@ -1,4 +1,12 @@
+// Key every thread on the clean canonical URL so query strings (?ref=, ?utm_*, ?fbclid=) don't
+// split one post into several Disqus threads.
+const getThreadUrl = () => document.querySelector('link[rel="canonical"]')?.href || location.origin + location.pathname;
+
 const loadDisqus = () => {
+  window.disqus_config = function () {
+    this.page.url = getThreadUrl();
+  };
+
   const script = document.createElement("script");
   script.src = "https://allthingssmitty-com.disqus.com/embed.js";
   script.async = true;
@@ -51,12 +59,10 @@ const reloadDisqus = () => {
   }
   reloadPending = false;
 
-  const url = document.querySelector('link[rel="canonical"]')?.href || location.origin + location.pathname;
   window.DISQUS.reset({
     reload: true,
     config() {
-      this.page.url = url;
-      this.page.identifier = url;
+      this.page.url = getThreadUrl();
     },
   });
 };
