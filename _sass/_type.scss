@@ -111,8 +111,7 @@ blockquote {
 }
 
 .post {
-  a[rel~="noopener"][rel~="noreferrer"] code,
-  a[rel~="noopener"][rel~="noreferrer"]:not(:has(code)) {
+  a[rel~="noopener"][rel~="noreferrer"] {
     &::after {
       --icon: 0.75rem;
       display: inline-block;
