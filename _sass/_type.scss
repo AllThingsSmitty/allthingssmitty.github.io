@@ -110,16 +110,29 @@ blockquote {
   }
 }
 
+@mixin external-link-icon {
+  --icon: 0.75rem;
+  display: inline-block;
+  margin-left: 2px;
+  vertical-align: text-top;
+
+  @include icon-box;
+  @include mask-icon($icon-external-link);
+}
+
 .post {
   a[rel~="noopener"][rel~="noreferrer"] {
     &::after {
-      --icon: 0.75rem;
-      display: inline-block;
-      margin-left: 3px;
-      vertical-align: text-top;
+      @include external-link-icon;
+    }
 
-      @include icon-box;
-      @include mask-icon($icon-external-link);
+    // Links ending in <code>: put the icon inside the code box, next to the text
+    &:has(> code:last-child)::after {
+      display: none;
+    }
+
+    > code:last-child::after {
+      @include external-link-icon;
     }
   }
 }
