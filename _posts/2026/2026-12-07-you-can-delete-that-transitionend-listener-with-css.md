@@ -45,8 +45,8 @@ dialog {
   opacity: 0;
   transform: translateY(1rem);
   transition:
-    opacity 0.25s ease,
-    transform 0.25s ease,
+    opacity 0.25s,
+    transform 0.25s,
     display 0.25s allow-discrete,
     overlay 0.25s allow-discrete;
 
@@ -74,7 +74,7 @@ The backdrop needs the same treatment, because it's a separate thing:
 dialog::backdrop {
   background-color: rgb(0 0 0 / 0);
   transition:
-    background-color 0.25s ease,
+    background-color 0.25s,
     display 0.25s allow-discrete,
     overlay 0.25s allow-discrete;
 
@@ -109,8 +109,8 @@ Popovers work the same way, except you target `:popover-open` instead of `[open]
 [popover] {
   opacity: 0;
   transition:
-    opacity 0.2s ease,
-    transform 0.2s ease,
+    opacity 0.2s,
+    transform 0.2s,
     display 0.2s allow-discrete,
     overlay 0.2s allow-discrete;
 
