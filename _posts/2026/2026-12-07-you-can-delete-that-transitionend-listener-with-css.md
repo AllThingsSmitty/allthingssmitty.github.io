@@ -172,15 +172,15 @@ Nothing breaks anywhere. Some people just don't get the animation.
 - The `@starting-style` rule needs the same specificity as the rule it's modifying, and it has to come after it. Put it above, and the main rule wins.
 - Respect `prefers-reduced-motion`. If someone has asked for less animation, give them none:
 
-```css
-@media (prefers-reduced-motion: reduce) {
-  dialog,
-  dialog::backdrop,
-  [popover] {
-    transition: none;
+  ```css
+  @media (prefers-reduced-motion: reduce) {
+    dialog,
+    dialog::backdrop,
+    [popover] {
+      transition: none;
+    }
   }
-}
-```
+  ```
 
 ## Here's my take
 
