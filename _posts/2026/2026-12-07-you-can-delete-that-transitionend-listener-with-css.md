@@ -49,17 +49,15 @@ dialog {
     transform 0.25s ease,
     display 0.25s allow-discrete,
     overlay 0.25s allow-discrete;
-}
 
-dialog[open] {
-  opacity: 1;
-  transform: translateY(0);
-}
+  &[open] {
+    opacity: 1;
+    transform: translateY(0);
 
-@starting-style {
-  dialog[open] {
-    opacity: 0;
-    transform: translateY(1rem);
+    @starting-style {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
   }
 }
 ```
@@ -79,15 +77,13 @@ dialog::backdrop {
     background-color 0.25s ease,
     display 0.25s allow-discrete,
     overlay 0.25s allow-discrete;
-}
 
-dialog[open]::backdrop {
-  background-color: rgb(0 0 0 / 0.5);
-}
+  &[open] {
+    background-color: rgb(0 0 0 / 0.5);
 
-@starting-style {
-  dialog[open]::backdrop {
-    background-color: rgb(0 0 0 / 0);
+    @starting-style {
+      background-color: rgb(0 0 0 / 0);
+    }
   }
 }
 ```
@@ -112,23 +108,19 @@ Popovers work the same way, except you target `:popover-open` instead of `[open]
 ```css
 [popover] {
   opacity: 0;
-  transform: scale(0.95);
   transition:
     opacity 0.2s ease,
     transform 0.2s ease,
     display 0.2s allow-discrete,
     overlay 0.2s allow-discrete;
-}
 
-[popover]:popover-open {
-  opacity: 1;
-  transform: scale(1);
-}
+  &:popover-open {
+    opacity: 1;
+  }
 
-@starting-style {
-  [popover]:popover-open {
+  @starting-style {
     opacity: 0;
-    transform: scale(0.95);
+    transform: none;
   }
 }
 ```
