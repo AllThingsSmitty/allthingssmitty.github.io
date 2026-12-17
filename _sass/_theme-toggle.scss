@@ -9,6 +9,13 @@
   padding: 0;
 }
 
+.sun-and-moon {
+  @media (max-width: $large-breakpoint) {
+    height: 20px;
+    width: 20px;
+  }
+}
+
 .sun-and-moon > :is(.moon, .sun, .sun-beams) {
   transform-origin: center;
 }
