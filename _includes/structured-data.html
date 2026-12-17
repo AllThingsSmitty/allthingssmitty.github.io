@@ -1,0 +1,43 @@
+{% assign sd_url = site.data.org.url %}
+{% assign sd_same_as = site.data.org.social | where_exp: 'item', "item.url contains '://'" | map: 'url' %}
+{% assign sd_title = page.title | default: site.data.org.title %}
+{% assign sd_description = page.description | default: site.data.org.description %}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": {{ sd_url | append: "/#website" | jsonify }},
+        "url": {{ sd_url | jsonify }},
+        "name": {{ site.data.org.title | jsonify }},
+        "description": {{ site.data.org.description | jsonify }},
+        "inLanguage": "en-US",
+        "publisher": { "@id": {{ sd_url | append: "/#person" | jsonify }} }
+      },
+      {
+        "@type": "Person",
+        "@id": {{ sd_url | append: "/#person" | jsonify }},
+        "name": {{ site.data.org.title | jsonify }},
+        "url": {{ sd_url | append: "/about/" | jsonify }},
+        "sameAs": {{ sd_same_as | jsonify }}
+      }{% if page.date %},
+      {
+        "@type": "BlogPosting",
+        "@id": {{ sd_url | append: page.url | append: "#article" | jsonify }},
+        "mainEntityOfPage": {{ sd_url | append: page.url | jsonify }},
+        "url": {{ sd_url | append: page.url | jsonify }},
+        "headline": {{ sd_title | jsonify }},
+        "description": {{ sd_description | jsonify }},
+        "image": {{ sd_url | append: "/img/posts/sunset-home-office-min.jpg" | jsonify }},
+        "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+        "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+        "inLanguage": "en-US"{% if page.tags and page.tags.size > 0 %},
+        "keywords": {{ page.tags | join: ", " | jsonify }}{% endif %},
+        "author": { "@id": {{ sd_url | append: "/#person" | jsonify }} },
+        "publisher": { "@id": {{ sd_url | append: "/#person" | jsonify }} },
+        "isPartOf": { "@id": {{ sd_url | append: "/#website" | jsonify }} }
+      }{% endif %}
+    ]
+  }
+</script>
