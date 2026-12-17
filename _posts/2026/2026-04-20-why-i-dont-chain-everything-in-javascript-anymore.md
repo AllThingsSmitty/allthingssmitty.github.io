@@ -18,7 +18,7 @@ const result = users
   .slice(0, 5);
 ```
 
-Nothing here is wrong, I wrote code like this all the time. But this is exactly the kind of thing that feels fine at first, then slowly gets harder to work with.
+Nothing here is wrong. I wrote code like this all the time. But it's the kind of thing that feels fine at first, then slowly gets harder to work with.
 
 ## Chaining is great...until it isn't
 
