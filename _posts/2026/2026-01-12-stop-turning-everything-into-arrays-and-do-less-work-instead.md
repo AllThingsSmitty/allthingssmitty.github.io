@@ -6,6 +6,7 @@ tags: [JavaScript]
 comments: true
 views:
   ga4: 13492
+last_modified_at: 2026-12-17
 ---
 
 Most front-end code processes data long before it ever hits the screen. We fetch a list, tweak it, trim it, repeat, and rarely stop to think about how much work that is.
@@ -20,7 +21,7 @@ data
   .map(...)
 ```
 
-It's readable and expressive. It's also eager, allocates multiple arrays, and often does unnecessary work.
+It reads well. It's also eager, allocates multiple arrays, and often does unnecessary work.
 
 Iterator helpers are a native, lazy alternative. They help most with big datasets, streams, and UI logic.
 
@@ -110,7 +111,7 @@ So what actually changed here?
 
 ## Where this helps
 
-It's not always about raw speed. It's about not doing work nobody sees.
+Raw speed isn't always the point. Mostly you just stop doing work nobody sees.
 
 ### Rendering large lists
 
@@ -123,23 +124,19 @@ If you're dealing with:
 Lazy iteration means you don't process items that never reach the screen:
 
 ```js
-function* rows(data) {
-  for (const row of data) {
-    yield renderRow(row);
-  }
-}
-
-const visibleRows = rows(data)
+const visibleRows = data
+  .values()
   .filter(isInViewport)
   .take(20)
+  .map(renderRow)
   .toArray();
 ```
 
 You render exactly what you need and nothing more.
 
-### Streaming & async data
+### Streaming and async data
 
-Async iterables have their own iterator helpers, which makes them a great fit for paginated APIs and streams:
+The helpers only exist on sync iterators for now. Async iterators don't have `filter` or `take` yet, but async generators still give you the same lazy behavior with a `for await` loop. That's a good fit for paginated APIs and streams:
 
 ```js
 async function* fetchPages() {
@@ -147,17 +144,25 @@ async function* fetchPages() {
   while (true) {
     const res = await fetch(`/api/items?page=${page++}`);
     if (!res.ok) return;
-    yield* await res.json();
+
+    const items = await res.json();
+    if (items.length === 0) return;
+
+    yield* items;
   }
 }
 
-const firstTen = await fetchPages()
-  .filter(isValid)
-  .take(10)
-  .toArray();
+const firstTen = [];
+
+for await (const item of fetchPages()) {
+  if (!isValid(item)) continue;
+
+  firstTen.push(item);
+  if (firstTen.length === 10) break;
+}
 ```
 
-No buffering entire responses, no manual counters.
+Breaking out of the loop stops the generator, so no more pages get fetched. You still don't buffer entire responses.
 
 {::nomarkdown}
 <aside class="message highlight" role="note">
@@ -251,9 +256,9 @@ Think of iterators as **work that hasn't happened yet**, not data you already ha
 </aside>
 {:/}
 
-## Can I use this today?
+## Browser support
 
-Iterator helpers are supported in all modern browsers and Node 22+. If you're targeting anything current, you're fine.
+Iterator helpers work in all current browsers and Node 22+. If you're targeting anything recent, you're fine.
 
 ## Doing less work on purpose
 
