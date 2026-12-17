@@ -7,9 +7,10 @@ tags: [JavaScript]
 comments: true
 views:
   ga4: 15088
+last_modified_at: 2026-12-17
 ---
 
-Using `await` in loops seems intuitive until your code silently stalls or runs slower than expected. If you've ever wondered why your API calls run one-by-one instead of all at once, or why `map()` and `await` don't mix the way you'd expect, grab a chair. Let's chat.
+Using `await` in loops seems intuitive until your code runs slower than expected. If your API calls run one-by-one instead of all at once, or `map()` and `await` don't mix the way you'd expect, this is usually why.
 
 ## The problem: awaiting in a `for` loop
 
@@ -110,22 +111,13 @@ const results = await Promise.all(
 );
 ```
 
-This also prevents **unhandled promise rejections**, which can trigger warnings or crash your process in stricter environments like Node.js with `--unhandled-rejections=strict`.
+That way one failed fetch doesn't reject the whole batch, and you still get a result for every user.
 
-## Modern solutions
+## Picking the right pattern
 
 ### Use `for...of` + `await` (sequential execution)
 
-Use when the next operation depends on the result of the previous one, or when API rate limits require it:
-
-```js
-for (const id of users) {
-  const user = await fetchUser(id);
-  console.log(user);
-}
-```
-
-Or if you're not in an `async` function context:
+This is the loop from the start of the post. Use it when the next operation depends on the result of the previous one, or when API rate limits require it. If you're not in an `async` function, wrap it:
 
 ```js
 (async () => {
@@ -148,7 +140,7 @@ Use when operations are independent and can be performed simultaneously:
 const usersData = await Promise.all(users.map(id => fetchUser(id)));
 ```
 
-- Much faster for network-heavy or CPU-independent tasks
+- Much faster for independent network calls
 - One rejection causes the whole batch to fail (unless handled)
 
 Use `Promise.allSettled()` or inline `try/catch` for safer batch execution.
@@ -157,7 +149,7 @@ Use `Promise.allSettled()` or inline `try/catch` for safer batch execution.
 <aside class="message notification" role="note">
 {:/}
 
-For short, CPU-bound tasks, parallelism may not make a noticeable difference. But for I/O-heavy operations like API calls, parallelism can cut total time a lot.
+This only helps with I/O-heavy work like API calls. JavaScript runs on a single thread, so `Promise.all()` won't speed up CPU-bound tasks.
 
 {::nomarkdown}
 </aside>
@@ -201,7 +193,7 @@ If you want to see how `await` behaves outside functions altogether, check out m
 | Goal                       | Pattern                        | Concurrency        |
 | -------------------------- | ------------------------------ | ------------------ |
 | Keep order, run one-by-one | `for...of` + `await`           | 1                  |
-| Run all at once, no order  | `Promise.all()` + `map()`      | ∞ (unbounded) ✅    |
+| Run all at once            | `Promise.all()` + `map()`      | ∞ (unbounded) ✅    |
 | Limit concurrency          | `p-limit`, `PromisePool`, etc. | N (custom-defined) |
 
 {::nomarkdown}
