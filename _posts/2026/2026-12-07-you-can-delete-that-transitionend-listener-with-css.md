@@ -5,6 +5,7 @@ description: "Fading a dialog in was easy. Fading it out needed JavaScript. @sta
 image: img/posts/sunset-home-office-min.jpg
 tags: [CSS]
 comments: true
+last_modified_at: 2026-12-11
 ---
 
 Animating a dialog opening has always been the easy part. Closing it is where things got annoying.
