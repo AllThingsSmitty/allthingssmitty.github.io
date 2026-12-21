@@ -1,10 +1,12 @@
 ---
 layout: post
-title: "You can delete that transitionend listener with CSS"
+title: "Dialog exit animations without the transitionend listener"
 description: "Fading a dialog in was easy. Fading it out needed JavaScript. @starting-style and allow-discrete can handle it now."
 image: img/posts/sunset-home-office-min.jpg
 tags: [CSS]
 comments: true
+views:
+  ga4: 714
 last_modified_at: 2026-12-11
 ---
 
