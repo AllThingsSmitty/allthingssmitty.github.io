@@ -2,7 +2,6 @@
   color: inherit;
   font-weight: 600;
   line-height: 1.25;
-  text-wrap: pretty;
 }
 
 h1,
@@ -118,6 +117,11 @@ blockquote {
 
   @include icon-box;
   @include mask-icon($icon-external-link);
+}
+
+.page,
+.post {
+  text-wrap: pretty;
 }
 
 .post {
