@@ -10,7 +10,7 @@ views:
 last_modified_at:
 ---
 
-Let's say you want to show a string of festive holiday lights with each bulb twinkling on its own schedule. Back in the day we used position every bulb by hand, or write some JavaScript that does the curve math and sets `top` and `left` for each one.
+Let's say you want to show a string of festive holiday lights with each bulb twinkling on its own schedule. Back in the day we used to position every bulb by hand, or write some JavaScript that does the curve math and sets `top` and `left` for each one.
 
 CSS does the whole thing now. You describe the curve once and each bulb says how far along it sits.
 
