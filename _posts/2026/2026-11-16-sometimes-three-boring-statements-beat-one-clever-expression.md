@@ -6,7 +6,8 @@ image: img/posts/sunset-home-office-min.jpg
 tags: [JavaScript]
 comments: true
 views:
-  ga4: 0
+  ga4: 566
+last_modified_at:
 ---
 
 Modern JavaScript gives us a lot of expressive tools. Sometimes a little *too* many.
