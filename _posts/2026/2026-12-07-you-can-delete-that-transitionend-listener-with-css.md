@@ -6,7 +6,7 @@ image: img/posts/sunset-home-office-min.jpg
 tags: [CSS]
 comments: true
 views:
-  ga4: 714
+  ga4: 755
 last_modified_at: 2026-12-11
 ---
 
