@@ -19,7 +19,10 @@
         "@type": "Person",
         "@id": {{ sd_url | append: "/#person" | jsonify }},
         "name": {{ site.data.org.title | jsonify }},
+        "alternateName": {{ site.data.org.alternate_name | jsonify }},
         "url": {{ sd_url | append: "/about/" | jsonify }},
+        "image": {{ sd_url | append: "/img/public/avatar@2x.png" | jsonify }},
+        "knowsAbout": {{ site.data.org.knows_about | jsonify }},
         "sameAs": {{ sd_same_as | jsonify }}
       }{% if page.date %},
       {

@@ -4,6 +4,15 @@ tagline: Modern Web Engineering, Front-End First
 brand: allthingssmitty
 description: Deep dives into modern front-end engineering — CSS, JavaScript, React, TypeScript, UI architecture, and building resilient web applications that last.
 url: https://allthingssmitty.com
+alternate_name: AllThingsSmitty
+knows_about:
+  - CSS
+  - JavaScript
+  - React
+  - TypeScript
+  - Front-end architecture
+  - Accessibility
+  - Web performance
 baseurl: ""
 social:
   - name: GitHub
