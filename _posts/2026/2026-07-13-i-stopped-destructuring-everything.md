@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "I stopped destructuring everything"
-description: "Destructuring saves keystrokes when you write the code. Keeping the object intact save time when you come back to read it."
+description: "Destructuring saves keystrokes when you write the code. Keeping the object intact saves time when you come back to read it."
 image: img/posts/sunset-home-office-min.jpg
 tags: [JavaScript, React]
 comments: true
