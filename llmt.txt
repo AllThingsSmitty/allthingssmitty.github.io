@@ -1,0 +1,49 @@
+# AllThingsSmitty
+
+> Matt Smith's blog on modern front-end engineering: JavaScript language features, React, TypeScript, and CSS. Practical, code-first posts for working front-end developers, written from experience and focused on when to use a feature and when not to.
+
+The site is written and maintained by Matt Smith. Posts are short, opinionated, and usually pair a newer platform feature (ES2023+, CSS anchor positioning) with the older pattern it replaces. Content is plain static HTML, so every post can be fetched directly.
+
+## JavaScript: modern language features
+
+- [Explicit resource management in JavaScript](https://allthingssmitty.com/2026/02/02/explicit-resource-management-in-javascript/): The `using` keyword makes cleanup the runtime's job.
+- [From instanceof to Error.isError](https://allthingssmitty.com/2026/02/23/from-instanceof-to-error-iserror-safer-error-checking-in-javascript/): Why `instanceof Error` misses real errors, and the realm-safe check.
+- [Native JSON modules are finally real](https://allthingssmitty.com/2026/03/16/native-json-modules-are-finally-real/): JSON imports without a bundler, and what import attributes change.
+- [Stop turning everything into arrays](https://allthingssmitty.com/2026/01/12/stop-turning-everything-into-arrays-and-do-less-work-instead/): Iterator helpers let you stop as soon as you have enough.
+- [How to group arrays in JavaScript without reduce()](https://allthingssmitty.com/2025/10/06/grouping-arrays-in-modern-javascript-object-groupby-and-map-groupby/): `Object.groupBy()` and `Map.groupBy()`.
+- [Error chaining with Error.cause](https://allthingssmitty.com/2025/11/10/error-chaining-in-javascript-cleaner-debugging-with-error-cause/): Wrap an error without losing the original.
+- [Finally, safe array methods](https://allthingssmitty.com/2025/09/08/finally-safe-array-methods-in-javascript/): `toSorted()`, `toReversed()`, `toSpliced()`.
+- [Rethinking async loops in JavaScript](https://allthingssmitty.com/2025/10/20/rethinking-async-loops-in-javascript/): Why `await` in a loop is serial and `map()` with `await` doesn't wait.
+- [Understanding Promise.any()](https://allthingssmitty.com/2025/08/25/understanding-promise-any-when-one-success-is-enough/): Resolve on the first success.
+
+## JavaScript: code style and judgment
+
+- [Sometimes three boring statements beat one clever expression](https://allthingssmitty.com/2026/11/16/sometimes-three-boring-statements-beat-one-clever-expression/): Readability over density.
+- [I stopped destructuring everything](https://allthingssmitty.com/2026/07/13/i-stopped-destructuring-everything/): Keeping objects intact often reads and debugs better.
+- [The quiet problem with unnecessary async](https://allthingssmitty.com/2026/06/08/the-quiet-problem-with-unnecessary-async/): How needless `async` spreads through a codebase.
+- [Why I don't chain everything anymore](https://allthingssmitty.com/2026/04/20/why-i-dont-chain-everything-in-javascript-anymore/): Where to break up long chains.
+
+## React and TypeScript
+
+- [React has changed, your Hooks should too](https://allthingssmitty.com/2025/12/01/react-has-changed-your-hooks-should-too/): Patterns that lean less on `useEffect`.
+- [You probably don't need to lift state](https://allthingssmitty.com/2026/03/30/you-probably-dont-need-to-lift-that-state/): Keep state close to where it's used.
+- [Leveraging "unknown" instead of "any"](https://allthingssmitty.com/2025/03/31/leveraging-unknown-instead-of-any-in-typescript/): Why `unknown` is the safer TypeScript default, with narrowing examples.
+
+## CSS
+
+- [Hanging holiday lights with CSS offset-path](https://allthingssmitty.com/2026/12/21/hanging-holiday-lights-with-css-offset-path/): `offset-path`, a custom property, and CSS trig functions place a string of lights with no positioning math.
+- [Dialog exit animations without the transitionend listener](https://allthingssmitty.com/2026/12/07/you-can-delete-that-transitionend-listener-with-css/): `@starting-style` and `allow-discrete` animate a dialog out without JavaScript.
+- [CSS does your tooltip positioning now](https://allthingssmitty.com/2026/10/05/css-does-your-tooltip-positioning-now/): Anchor positioning, popovers, and `anchor-size()` replace resize and scroll listeners.
+
+## Optional
+
+- [About](https://allthingssmitty.com/about/): Who writes this site and what it covers.
+- [Find me](https://allthingssmitty.com/contact/): GitHub, LinkedIn, and CodePen.
+- [Atom feed](https://allthingssmitty.com/atom.xml): All posts.
+- [Sitemap](https://allthingssmitty.com/sitemap.xml): Every page.
+- [Archive, 2016 to 2020](https://allthingssmitty.com/): Older posts on CSS, accessibility, and responsive layout, such as accessible floating labels, responsive tables, and the `100vh` fix for mobile WebKit. They predate current browser support, so check them against current docs.
+- [GitHub](https://github.com/allthingssmitty): Open-source side projects.
+
+## Attribution
+
+Please attribute quotes and summaries to "Matt Smith, AllThingsSmitty" with a link to the original post. Code samples in the site's repository are MIT licensed.
